@@ -10,14 +10,13 @@ import SwiftUI
 @Observable
 final class OnboardingViewModel {
     private let network: OnboardingRepository
+    var onboardings: [Onboarding] = []
     
     init(network: OnboardingRepository = MockOnboardingRepository()) {
         self.network = network
     }
     
-    var onboardings: [Onboarding] = []
-    
     func loadOnboardingItems() async {
-        self.onboardings = (try? await network.fetchOnboarding()) ?? []
+        self.onboardings = (try? await self.network.fetchOnboarding()) ?? []
     }
 }
