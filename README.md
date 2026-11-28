@@ -15,21 +15,21 @@
 
 ```text
 swift-game/
-├── App/ => точка входа
+├── App/
 │   ├── swift_gameApp.swift
 │   └── RootView.swift
-├── Core/ => общая инфраструктура
+├── Core/
 │   ├── Components
 │   ├── Constants
 │   └── Extensions
-├── Data/ => слой данных (откуда берём данные)
+├── Data/
 │   ├── Mock/
 │   ├── Network/
 │   └── Repositories/
-├── Domain/ => бизнес-логика
+├── Domain/
 │   ├── Entities/
 │   ├── Repositories/
-├── Presentation/ => слой отображения
+├── Presentation/
 │   ├── Auth/       👨‍💻
 │   ├── Home/       👨‍💻
 │   ├── Onboarding/ 👨‍💻
