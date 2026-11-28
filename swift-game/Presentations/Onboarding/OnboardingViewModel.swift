@@ -11,7 +11,7 @@ import SwiftUI
 final class OnboardingViewModel {
     private let network: OnboardingRepository
     
-    init(network: OnboardingRepository) {
+    init(network: OnboardingRepository = MockOnboardingRepository()) {
         self.network = network
     }
     

@@ -8,9 +8,16 @@
 import SwiftUI
 
 struct OnboardingView: View {
+    let vm = OnboardingViewModel()
+    
     var body: some View {
         VStack {
-            Text("OnboardingView")
+            ForEach(self.vm.onboardings) { item in
+                Text("\(item.title)")
+            }
+        }
+        .task {
+            await self.vm.loadOnboardingItems()
         }
     }
 }
