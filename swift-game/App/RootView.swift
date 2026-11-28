@@ -10,12 +10,11 @@ import SwiftUI
 enum AppScreen {
     case onboarding
     case auth
-    case home
+    case main
 }
 
 struct AppRootView: View {
     @State private var currentScreen: AppScreen = .onboarding
-    @State private var lastScreenBeforeOffline: AppScreen? = nil
     
     var body: some View {
         Group {
@@ -24,7 +23,7 @@ struct AppRootView: View {
                 OnboardingView()
             case .auth:
                 AuthView()
-            case .home:
+            case .main:
                 HomeView()
             }
         }
