@@ -24,7 +24,7 @@ struct OnboardingView: View {
                 
                 TabView(selection: $currentPage) {
                     ForEach(Array(vm.onboardings.enumerated()), id: \.offset) { index, item in
-                        OnboardingPageView(item: item)
+                        OnboardingPageView(item: item, isActive: currentPage == index)
                             .tag(index)
                     }
                 }

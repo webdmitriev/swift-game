@@ -9,8 +9,9 @@ import SwiftUI
 
 struct OnboardingPageView: View {
     let item: Onboarding
+    let isActive: Bool
     
-    @State private var isExpanded = false
+    @State private var show = false
     
     var body: some View {
         VStack(spacing: 24) {
@@ -19,18 +20,21 @@ struct OnboardingPageView: View {
             VStack(spacing: 12) {
                 Text(item.supTitle)
                     .label(width: .infinity)
-                    .offset(y: isExpanded ? 0 : 20)
-                    .opacity(isExpanded ? 1 : 0)
+                    .offset(y: show ? 0 : 20)
+                    .opacity(show ? 1 : 0)
+                    .animation(.easeOut(duration: 0.5).delay(0.15), value: show)
                 
                 Text(item.title)
                     .title(width: .infinity)
-                    .offset(y: isExpanded ? 0 : 20)
-                    .opacity(isExpanded ? 1 : 0)
+                    .offset(y: show ? 0 : 20)
+                    .opacity(show ? 1 : 0)
+                    .animation(.easeOut(duration: 0.5).delay(0.25), value: show)
                 
                 Text(item.descr)
                     .descr(width: .infinity)
-                    .offset(y: isExpanded ? 0 : 20)
-                    .opacity(isExpanded ? 1 : 0)
+                    .offset(y: show ? 0 : 20)
+                    .opacity(show ? 1 : 0)
+                    .animation(.easeOut(duration: 0.5).delay(0.35), value: show)
                 
                 HStack(spacing: 12) {
                     ForEach(item.categories, id: \.self) { category in
@@ -39,16 +43,13 @@ struct OnboardingPageView: View {
                     }
                     Spacer()
                 }
-                .offset(y: isExpanded ? 0 : 20)
-                .opacity(isExpanded ? 1 : 0)
+                .offset(y: show ? 0 : 20)
+                .opacity(show ? 1 : 0)
+                .animation(.easeOut(duration: 0.5).delay(0.45), value: show)
             }
             .padding(.horizontal, AppConstants.Layout.offsetPage)
-            .onAppear {
-                withAnimation(.easeInOut(duration: 1.0), completionCriteria: .logicallyComplete) {
-                    isExpanded.toggle()
-                } completion: {
-                    print("Анимация завершена")
-                }
+            .onAppear { if isActive { show = true } }
+            .onChange(of: isActive) { _, active in if active { show = true }
             }
         }
     }
