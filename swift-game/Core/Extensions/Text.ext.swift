@@ -8,11 +8,11 @@
 import SwiftUI
 
 extension Text {
-    func label(width: CGFloat? = nil) -> some View {
+    func label(width: CGFloat? = nil, color: Color = AppConstants.Colors.appTextGray) -> some View {
         self
             .frame(maxWidth: width, alignment: .leading)
             .font(.system(size: AppConstants.Fonts.label, weight: .bold))
-            .foregroundStyle(AppConstants.Colors.appTextGray)
+            .foregroundStyle(color)
     }
     
     func title(width: CGFloat? = nil) -> some View {
@@ -22,10 +22,10 @@ extension Text {
             .foregroundStyle(AppConstants.Colors.appText)
     }
     
-    func descr(width: CGFloat? = nil) -> some View {
+    func descr(width: CGFloat? = nil, fz: CGFloat = AppConstants.Fonts.descr) -> some View {
         self
             .frame(maxWidth: width, alignment: .leading)
-            .font(.system(size: AppConstants.Fonts.descr, weight: .regular))
+            .font(.system(size: fz, weight: .regular))
             .foregroundStyle(AppConstants.Colors.appTextGray)
     }
     

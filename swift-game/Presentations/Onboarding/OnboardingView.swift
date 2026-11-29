@@ -63,6 +63,7 @@ struct OnboardingView: View {
                 .padding(.horizontal, AppConstants.Layout.offsetPage)
             }
         }
+        .background(.appBg)
         .task {
             await self.vm.loadOnboardingItems()
         }

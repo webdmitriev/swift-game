@@ -13,6 +13,7 @@ enum AppConstants {
         static let brsDefault: CGFloat = 14
         static let brsOnboarding: CGFloat = 30
         static let brsCategory: CGFloat = 4
+        static let brsIcons: CGFloat = 20
         static var screenWidth: CGFloat {
             (UIApplication.shared.connectedScenes.first as? UIWindowScene)?
                 .screen.bounds.width ?? 0
@@ -33,5 +34,6 @@ enum AppConstants {
         static let title: CGFloat = 32
         static let descr: CGFloat = 16
         static let category: CGFloat = 14
+        static let terms: CGFloat = 12
     }
 }
