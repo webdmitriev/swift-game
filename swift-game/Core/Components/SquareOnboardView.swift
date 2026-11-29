@@ -21,7 +21,7 @@ struct SquareOnboardView: View {
             FloatingBlock(image: "icon-academic", imageSize: 36, sizeBlock: 94, degrees: 7, opacity: 0.6, delay: 0)
                 .offset(x: 72, y: -12)
                 
-            FloatingBlock(image: "icon-code", imageSize: 48, sizeBlock: 124, degrees: -4, opacity: 0.94, delay: 0.7)
+            FloatingBlock(image: "icon-code", imageSize: 48, sizeBlock: 124, degrees: -4, opacity: 0.9, delay: 0.7)
                 .offset(x: -10)
             
             XpBadge(delay: 1.1)

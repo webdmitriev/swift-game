@@ -18,6 +18,7 @@ struct HeaderView: View {
                 //
             } label: {
                 Text("Пропустить")
+                    .label()
             }
         }
         .padding(.horizontal, AppConstants.Layout.offsetPage)
