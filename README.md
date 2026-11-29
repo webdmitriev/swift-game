@@ -21,14 +21,20 @@ swift-game/
 ├── Core/
 │   ├── Components
 │   ├── Constants
-│   └── Extensions
+│   ├── └── AppConstants.swift
+│   ├── Extensions
+│   └── └── Color.ext.swift
 ├── Data/
 │   ├── Mock/
+│   ├── └── MockOnboarding.swift
 │   ├── Network/
-│   └── Repositories/
+│   ├── Repositories/
+│   └── └── MockOnboardingRepository.swift
 ├── Domain/
 │   ├── Entities/
+│   ├── └── Onboarding.swift
 │   ├── Repositories/
+│   └── └── OnboardingRepository.swift
 ├── Presentation/
 │   ├── Auth/       👨‍💻
 │   ├── Home/       👨‍💻
