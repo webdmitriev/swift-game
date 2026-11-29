@@ -32,6 +32,11 @@ struct AppRootView: View {
 
             }
         }
+        .onAppear {
+            if hasOnboarding {
+                currentScreen = .auth
+            }
+        }
     }
     
     private func completeOnboarding() {
