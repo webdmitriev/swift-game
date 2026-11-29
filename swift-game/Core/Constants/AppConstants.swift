@@ -9,8 +9,13 @@ import SwiftUI
 
 enum AppConstants {
     enum Layout {
-        static let offsetPage: CGFloat = 18
+        static let offsetPage: CGFloat = 24
         static let brsDefault: CGFloat = 14
+        static let brsOnboarding: CGFloat = 30
+        static var screenWidth: CGFloat {
+            (UIApplication.shared.connectedScenes.first as? UIWindowScene)?
+                .screen.bounds.width ?? 0
+        }
     }
     
     enum Colors {

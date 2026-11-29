@@ -10,30 +10,12 @@ import SwiftUI
 struct OnboardingView: View {
     var vm = OnboardingViewModel()
     
-    private var screenWidth: CGFloat {
-        (UIApplication.shared.connectedScenes.first as? UIWindowScene)?
-            .screen.bounds.width ?? 0
-    }
-    
     var body: some View {
         VStack {
-            VStack {
-                HStack {
-                    Text("Logotype")
-
-                    Button {
-                        //
-                    } label: {
-                        Text("next")
-                    }
-
-                }
+            VStack(spacing: 24) {
+                HeaderView()
                 
-                ZStack {
-                    Text("image")
-                }
-                .frame(width: screenWidth - AppConstants.Layout.offsetPage * 2, height: screenWidth - AppConstants.Layout.offsetPage * 2)
-                .background(Color.appPrimary)
+                SquareOnboardView()
                 
                 VStack {
                     Text("text")
