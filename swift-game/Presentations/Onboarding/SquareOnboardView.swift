@@ -8,33 +8,38 @@
 import SwiftUI
 
 struct SquareOnboardView: View {
+    var image: String
+    var bg: String
+    var xp: String
+    
     var circleSize: CGFloat {
         AppConstants.Layout.screenWidth - AppConstants.Layout.offsetPage * 2
     }
     
     var body: some View {
         ZStack {
-            PulsingCircle(size: circleSize / 1.1, delay: 0)
+            PulsingCircle(size: circleSize / 1.1, bg: bg, delay: 0)
 
-            PulsingCircle(size: circleSize / 1.5, delay: 1.2)
+            PulsingCircle(size: circleSize / 1.5, bg: bg, delay: 1.2)
             
-            FloatingBlock(image: "icon-academic", imageSize: 36, sizeBlock: 94, degrees: 7, opacity: 0.6, delay: 0)
+            FloatingBlock(image: "icon-academic", imageSize: 36, sizeBlock: 94, degrees: 7, opacity: 0.6, bg: bg, delay: 0)
                 .offset(x: 72, y: -12)
                 
-            FloatingBlock(image: "icon-code", imageSize: 48, sizeBlock: 124, degrees: -4, opacity: 0.9, delay: 0.7)
+            FloatingBlock(image: image, imageSize: 48, sizeBlock: 124, degrees: -4, opacity: 0.9, bg: bg, delay: 0.7)
                 .offset(x: -10)
             
-            XpBadge(delay: 1.1)
+            XpBadge(xp: xp, delay: 1.1)
                 .offset(x: 52, y: 84)
         }
         .frame(width: circleSize, height: circleSize / 1.2)
-        .background(Color.appPrimary.opacity(0.1))
+        .background(Color(hex: bg).opacity(0.1))
         .clipShape(RoundedRectangle(cornerRadius: AppConstants.Layout.brsOnboarding))
     }
 }
 
 private struct PulsingCircle: View {
     let size: CGFloat
+    let bg: String
     var delay: Double = 0
     
     @State private var isPulsing = false
@@ -45,7 +50,7 @@ private struct PulsingCircle: View {
             .foregroundStyle(.clear)
             .overlay {
                 Circle()
-                    .stroke(.appPrimary.opacity(isPulsing ? 0.2 : 0.1), lineWidth: 2)
+                    .stroke(Color(hex: bg).opacity(isPulsing ? 0.2 : 0.1), lineWidth: 2)
             }
             .scaleEffect(isPulsing ? 1.06 : 1.0)
             .onAppear {
@@ -66,6 +71,7 @@ private struct FloatingBlock: View {
     let sizeBlock: CGFloat
     let degrees: Double
     let opacity: Double
+    let bg: String
     var delay: Double = 0
     
     @State private var isFloating = false
@@ -75,13 +81,13 @@ private struct FloatingBlock: View {
             .frame(width: sizeBlock, height: sizeBlock)
             .foregroundStyle(.white)
             .rotationEffect(.degrees(degrees))
-            .shadow(color: .appGray.opacity(0.2), radius: 8, x: 0, y: 4)
+            .shadow(color: Color(hex: bg).opacity(0.2), radius: 8, x: 0, y: 4)
             .overlay {
                 Image(image)
                     .resizable()
                     .renderingMode(.template)
                     .frame(width: imageSize, height: imageSize)
-                    .foregroundStyle(.appPrimary)
+                    .foregroundStyle(Color(hex: bg))
             }
             .opacity(opacity)
             .offset(y: isFloating ? -8 : 8)
@@ -98,6 +104,7 @@ private struct FloatingBlock: View {
 }
 
 private struct XpBadge: View {
+    var xp: String
     var delay: Double = 0
     
     @State private var isFloating = false
@@ -111,7 +118,7 @@ private struct XpBadge: View {
                 .foregroundStyle(.white)
                 .frame(width: 16, height: 16)
             
-            Text("+10 XP")
+            Text("\(xp) XP")
                 .font(.system(size: 13, weight: .black))
                 .foregroundStyle(.white)
         }

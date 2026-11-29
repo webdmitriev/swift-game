@@ -13,10 +13,11 @@ struct AppButtonStyle: ButtonStyle {
     
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 16, weight: .bold))
+            .font(.system(size: 16, weight: .black))
             .foregroundStyle(textColor)
             .frame(maxWidth: .infinity)
-            .padding(16)
+            .padding(.vertical, 20)
+            .padding(.horizontal, 16)
             .background(bg, in: RoundedRectangle(cornerRadius: AppConstants.Layout.brsDefault))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }

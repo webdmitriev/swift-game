@@ -9,7 +9,7 @@ import Foundation
 
 struct Onboarding: Identifiable {
     let id: String = UUID().uuidString
-    let thumbnaulColor: String
+    let thumbnailColor: String
     let icon: String
     let energy: String
     let supTitle: String

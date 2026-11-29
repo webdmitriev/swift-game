@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct HeaderView: View {
+    var screenIsDone: () -> Void = {}
+    
     var body: some View {
         HStack(spacing: 8) {
             LogotypeView()
@@ -15,7 +17,7 @@ struct HeaderView: View {
             Spacer()
 
             Button {
-                //
+                screenIsDone()
             } label: {
                 Text("Пропустить")
                     .label()

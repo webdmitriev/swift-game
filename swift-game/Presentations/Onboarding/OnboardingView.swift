@@ -8,61 +8,59 @@
 import SwiftUI
 
 struct OnboardingView: View {
-    var vm = OnboardingViewModel()
+    @State private var vm = OnboardingViewModel()
+    @State private var currentPage = 0
+    
+    var onFinish: () -> Void = {}
+    
+    private var isLastPage: Bool {
+        currentPage == vm.onboardings.count - 1
+    }
     
     var body: some View {
         VStack {
             VStack(spacing: 18) {
-                HeaderView()
+                HeaderView(screenIsDone: onFinish)
                 
-                SquareOnboardView()
-                
-                VStack(spacing: 12) {
-                    Text("Учись по 10 минут")
-                        .label(width: .infinity)
-                    
-                    Text("Собеседование больше не пугает")
-                        .title(width: .infinity)
-
-                    Text("Короткие уроки по Swift, iOS и архитектуре. Только то, что действительно спрашивают.")
-                        .descr(width: .infinity)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, AppConstants.Layout.offsetPage)
-                
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        Text("Swift")
-                            .category()
-
-                        Text("UIKit")
-                            .category()
-
-                        Text("Concurrency")
-                            .category()
-                        
-                        Spacer()
+                TabView(selection: $currentPage) {
+                    ForEach(Array(vm.onboardings.enumerated()), id: \.offset) { index, item in
+                        OnboardingPageView(item: item)
+                            .tag(index)
                     }
-                    .padding(.horizontal,AppConstants.Layout.offsetPage)
                 }
+                .tabViewStyle(.page(indexDisplayMode: .never))
                 
                 Spacer()
                 
-                VStack(spacing: 12) {
-                    HStack {
+                VStack(spacing: 18) {
+                    HStack(spacing: 8) {
                         ForEach(0..<self.vm.onboardings.count, id: \.self) { index in
-                            Circle()
-                                .frame(width: 8)
-                                .foregroundStyle(.appPrimary)
+                            Rectangle()
+                                .frame(width: index == currentPage ? 22 : 8, height: 8)
+                                .foregroundStyle(index == currentPage ? .appPrimary : .appPrimary.opacity(0.25))
+                                .clipShape(RoundedRectangle(cornerRadius: .infinity))
                         }
                     }
+                    .animation(.easeInOut(duration: 0.25), value: currentPage)
                     
                     Button {
-                        //
+                        if isLastPage {
+                            onFinish()
+                        } else {
+                            withAnimation { currentPage += 1 }
+                        }
                     } label: {
-                        Text("button")
+                        HStack(spacing: 12) {
+                            Text(isLastPage ? "Начать" : "Далее")
+                            
+                            if !isLastPage {
+                                Image(systemName: "chevron.right")
+                            }
+                        }
                     }
+                    .buttonStyle(AppButtonStyle())
                 }
+                .padding(.horizontal, AppConstants.Layout.offsetPage)
             }
         }
         .task {
