@@ -9,6 +9,9 @@ import SwiftUI
 
 struct AuthStepProfileView: View {
     @State var vm: AuthViewModel
+    @State private var show = false
+    
+    let isActive: Bool = true
     
     var body: some View {
         VStack(spacing: 24) {
@@ -39,12 +42,21 @@ struct AuthStepProfileView: View {
             VStack(spacing: 8) {
                 Text("Создадим профиль")
                     .label(width: .infinity)
+                    .offset(y: show ? 0 : 20)
+                    .opacity(show ? 1 : 0)
+                    .animation(.easeOut(duration: 0.5).delay(0.25), value: show)
 
                 Text("Как к тебе обращаться?")
                     .title(width: .infinity)
+                    .offset(y: show ? 0 : 20)
+                    .opacity(show ? 1 : 0)
+                    .animation(.easeOut(duration: 0.5).delay(0.45), value: show)
 
                 Text("Сохраним прогресс и соберём план подготовки.")
                     .descr(width: .infinity)
+                    .offset(y: show ? 0 : 20)
+                    .opacity(show ? 1 : 0)
+                    .animation(.easeOut(duration: 0.5).delay(0.65), value: show)
             }
             
             VStack(spacing: 12) {
@@ -58,6 +70,9 @@ struct AuthStepProfileView: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                 }
+                .offset(y: show ? 0 : 20)
+                .opacity(show ? 1 : 0)
+                .animation(.easeOut(duration: 0.5).delay(0.75), value: show)
                 
                 VStack(spacing: 4) {
                     Text("Email")
@@ -69,6 +84,8 @@ struct AuthStepProfileView: View {
                         .textInputAutocapitalization(.words)
                         .autocorrectionDisabled()
                 }
+                .opacity(show ? 1 : 0)
+                .animation(.easeOut(duration: 0.5).delay(0.95), value: show)
                 
                 VStack(spacing: 4) {
                     Text("Пароль")
@@ -77,6 +94,8 @@ struct AuthStepProfileView: View {
                     SecureField("Не менее 8 символов", text: $vm.userPassword)
                         .appInput(isError: vm.isUserPasswordError)
                 }
+                .opacity(show ? 1 : 0)
+                .animation(.easeOut(duration: 0.5).delay(1.05), value: show)
             }
             
             Spacer()
@@ -108,9 +127,13 @@ struct AuthStepProfileView: View {
                 .opacity(vm.canContinue ? 1 : 0.4)
             }
             .frame(maxWidth: .infinity)
+            .opacity(show ? 1 : 0)
+            .animation(.easeOut(duration: 0.5).delay(1.25), value: show)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.appBg)
         .padding(.horizontal, AppConstants.Layout.offsetPage)
+        .onAppear { if isActive { show = true } }
+        .onChange(of: isActive) { _, active in if active { show = true }}
     }
 }
