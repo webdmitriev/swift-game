@@ -22,9 +22,9 @@ final class AuthViewModel {
     var step: AuthStep = .profile
     var selectedLevel: DevLevel? = nil
     
-    var userName: String = ""
-    var userEmail: String = ""
-    var userPassword: String = ""
+    var userName: String = "Oleg"
+    var userEmail: String = "webdmitriev@gmail.com"
+    var userPassword: String = "12345678"
     
     var showTerms: Bool = false
 
